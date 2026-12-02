@@ -1,0 +1,10 @@
+node_modules/
+dist/
+release/
+.env
+.env.*
+!.env.example
+*.db
+*.sqlite
+backups/
+filelist.txt
