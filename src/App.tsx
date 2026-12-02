@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
-import { api } from './preload'
+import { api, type LoginResult } from './api'
 import Dashboard from './Pages/Dashboard'
-import LandingScreen from './Components/LoginScreen'
+import LoginScreen from './Components/LoginScreen'
 
 const App: React.FC = () => {
   const [showLogin, setShowLogin] = useState(true)
@@ -16,15 +16,14 @@ const App: React.FC = () => {
     }
   }, [])
 
-  const handleLogin = async (credentials: { phone: string; password: string }) => {
+  const handleLogin = async (credentials: { phone: string; password: string }): Promise<LoginResult> => {
     const result = await api.login(credentials)
     if (result.success && result.user) {
       setUser(result.user)
       localStorage.setItem('abbah-shop-user', JSON.stringify(result.user))
       setShowLogin(false)
-    } else {
-      alert(result.error || 'Login failed')
     }
+    return result
   }
 
   const handleLogout = () => {
@@ -34,7 +33,7 @@ const App: React.FC = () => {
   }
 
   if (showLogin) {
-    return React.createElement(LandingPage, { onLogin: handleLogin })
+    return React.createElement(LoginScreen, { onLogin: handleLogin })
   }
 
   // Dashboard view - show based on user role

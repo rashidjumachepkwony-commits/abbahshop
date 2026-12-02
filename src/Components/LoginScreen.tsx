@@ -1,21 +1,17 @@
-import React, { useEffect, useState } from 'react'
-import { api } from '../preload'
+import React, { useState } from 'react'
+import type { LoginResult } from '../api'
 
-const LoginScreen: React.FC = () => {
+interface LoginScreenProps {
+  onLogin: (credentials: { phone: string; password: string }) => Promise<LoginResult>
+}
+
+const LoginScreen: React.FC<LoginScreenProps> = ({ onLogin }) => {
   const [phone, setPhone] = useState('')
   const [password, setPassword] = useState('')
-  const [error, setError] = useState<'' | null>(null)
-
-  useEffect(() => {
-    // Check for cached user session
-    const cachedUser = localStorage.getItem('abbah-shop-user')
-    if (cachedUser) {
-      // User is already logged in, proceed to dashboard
-      // This would trigger a navigation in a real app
-    }
-  }, [])
+  const [error, setError] = useState<string | null>(null)
 
   const handleLogin = async () => {
+    setError(null)
     if (phone.length < 8) {
       setError('Please enter a valid phone number')
       return
@@ -25,13 +21,12 @@ const LoginScreen: React.FC = () => {
       return
     }
 
-    const result = await api.login({ phone, password })
-    if (result.success && result.user) {
-      setError(null)
-      // In a real app, we'd navigate to the dashboard
-      // For now, just log the user in
-    } else {
-      setError(result.error || 'Login failed')
+    try {
+      const result = await onLogin({ phone, password })
+      if (!result.success) setError(result.error || 'Login failed')
+    } catch (loginError) {
+      console.error('Login failed:', loginError)
+      setError('Unable to sign in')
     }
   }
 

@@ -5,15 +5,17 @@
   "productName": "ABBAH SHOP",
   "author": "ABBAH SHOP",
   "private": true,
+  "main": "electron/main.cjs",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "dist": "electron-builder"
+    "dist": "npm run build && electron-builder --win nsis"
   },
   "dependencies": {
     "react": "^18.3.1",
-    "react-dom": "^18.3.1"
+    "react-dom": "^18.3.1",
+    "recharts": "^3.11.3"
   },
   "devDependencies": {
     "@types/react": "^18.3.32",
@@ -29,22 +31,16 @@
     "productName": "ABBAH SHOP",
     "copyright": "2026 ABBAH SHOP",
     "directories": {
-      "output": "dist"
+      "output": "release"
     },
     "files": [
-      "dist/**/*",
-      "package.json",
-      "*.md",
-      "src/**/*",
-      "index.html",
-      "index.css",
-      "vite.config.ts",
-      "tailwind.config.js",
-      "prisma/**/*"
+      "dist/renderer/**/*",
+      "electron/**/*",
+      "package.json"
     ],
     "win": {
       "target": "nsis",
-      "icon": "src/assets/icon.png"
+      "signAndEditExecutable": false
     }
   }
 }

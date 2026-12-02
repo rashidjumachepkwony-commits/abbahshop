@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { api } from '../preload'
+import { api } from '../api'
 
 interface Product {
   id: string

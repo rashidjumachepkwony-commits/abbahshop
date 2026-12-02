@@ -1,5 +1,5 @@
 import React from 'react'
-import { api } from '../preload'
+import { api } from '../api'
 
 interface ProductFormProps {
   product?: {

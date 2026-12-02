@@ -13,8 +13,8 @@ const RecentTransactions: React.FC = () => {
   const transactions: Transaction[] = [
     { id: '1', product: 'Maize Flour 2kg', quantity: 5, total: 850, date: 'Today', paymentMethod: 'Cash' },
     { id: '2', product: 'Sugar 1kg', quantity: 3, total: 420, date: 'Today', paymentMethod: 'M-PESA' },
-    { id: '3', product: 'Cooking Oil 1L', quantity: 2, total: 1,200, date: 'Today', paymentMethod: 'Cash' },
-    { id: '4', product: 'Rice 1kg', quantity: 10, total: 1,800, date: 'Yesterday', paymentMethod: 'Credit' },
+    { id: '3', product: 'Cooking Oil 1L', quantity: 2, total: 1200, date: 'Today', paymentMethod: 'Cash' },
+    { id: '4', product: 'Rice 1kg', quantity: 10, total: 1800, date: 'Yesterday', paymentMethod: 'Credit' },
     { id: '5', product: 'Bread Loaf', quantity: 6, total: 600, date: 'Yesterday', paymentMethod: 'Cash' },
   ]
 
