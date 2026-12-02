@@ -1,0 +1,56 @@
+name: Build and publish Windows installer
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - name: Check out release
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build Windows installer
+        run: npm run dist
+
+      - name: Read and verify package version
+        id: package
+        shell: pwsh
+        run: |
+          $version = node -p "require('./package.json').version"
+          if ($env:GITHUB_REF_NAME -ne "v$version") {
+            throw "Release tag must be v$version."
+          }
+          "version=$version" >> $env:GITHUB_OUTPUT
+
+      - name: Attach installer to GitHub release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $installer = "release/ABBAH SHOP Setup ${{ steps.package.outputs.version }}.exe"
+          if (-not (Test-Path $installer)) {
+            throw "Installer was not created: $installer"
+          }
+          gh release upload $env:GITHUB_REF_NAME $installer --clobber
+
+      - name: Upload installer to Cloudflare R2
+        uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: "4.136.3"
+          command: r2 object put abbah-shop-downloads/ABBAH-SHOP-Setup-${{ steps.package.outputs.version }}.exe --file "release/ABBAH SHOP Setup ${{ steps.package.outputs.version }}.exe" --content-type application/octet-stream --remote
