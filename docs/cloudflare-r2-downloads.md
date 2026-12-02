@@ -1,31 +1,25 @@
-# Publish Windows installers through Cloudflare
+# Publish Windows installer downloads
 
-The existing Cloudflare Worker at `abbahshop.rashidjumachepkwony.workers.dev` is the shop storefront. Keep it unchanged. The Windows POS installer is distributed separately from an R2 bucket at:
+## GitHub Releases (recommended; no Cloudflare billing)
 
-`https://downloads.abbahshop.startechafrica.co.ke/ABBAH-SHOP-Setup-<version>.exe`
+The installer is attached to each public GitHub Release. For version `1.0.0`, the download link is:
 
-## One-time Cloudflare setup
+`https://github.com/rashidjumachepkwony-commits/abbahshop/releases/download/v1.0.0/ABBAH%20SHOP%20Setup%201.0.0.exe`
 
-1. In the Cloudflare dashboard, create an R2 bucket named `abbah-shop-downloads`.
-2. Open that bucket's **Settings** and add `downloads.abbahshop.startechafrica.co.ke` under **Custom Domains**. The parent zone must be active in the same Cloudflare account. This enables public access to objects in this bucket through that hostname; only put public installer files in it.
-3. Create a Cloudflare API token with **Workers R2 Storage: Edit** permission. Restrict it to the account and bucket as narrowly as Cloudflare allows.
-4. Copy the Cloudflare account ID from the dashboard. Do not put either value in source code.
+The `.github/workflows/release-windows.yml` workflow builds the Windows installer and attaches it to the GitHub Release when a published release tag matches the app version (for example, `v1.0.0`). No Cloudflare subscription, bucket, or API token is required.
 
-## One-time GitHub setup
+## Optional Cloudflare R2 mirror
 
-In the repository's **Settings > Secrets and variables > Actions**, add:
+The existing Cloudflare Worker at `abbahshop.rashidjumachepkwony.workers.dev` is the shop storefront; this setup leaves it unchanged. If you later want a separate R2-hosted download domain, the workflow uploads an additional copy when both GitHub Actions secrets are configured:
 
-- `CLOUDFLARE_API_TOKEN`: the Cloudflare API token.
+- `CLOUDFLARE_API_TOKEN`: a Cloudflare API token with **Workers R2 Storage: Edit** permission.
 - `CLOUDFLARE_ACCOUNT_ID`: the Cloudflare account ID.
 
-Never commit these values or send them in chat.
+R2 requires activation and may incur usage-based charges. Without these secrets, releases still build and attach the installer to GitHub normally.
 
-## Publish a release
+To enable the R2 mirror later:
 
-The `.github/workflows/release-windows.yml` workflow runs when a GitHub Release is published. It builds the Windows installer, attaches it to the GitHub Release, and uploads a versioned copy to R2. Release tags must match the package version, for example `v1.0.0` for version `1.0.0` in `package.json`.
-
-The R2 download URL for that release will be:
-
-`https://downloads.abbahshop.startechafrica.co.ke/ABBAH-SHOP-Setup-1.0.0.exe`
-
-The first release needs to be published after the bucket, custom domain, and GitHub Actions secrets are configured.
+1. Create an R2 bucket named `abbah-shop-downloads`.
+2. Connect `downloads.abbahshop.startechafrica.co.ke` under the bucket's **Settings > Custom Domains**. Public R2 buckets make uploaded objects world-readable; only use it for public downloads.
+3. Add both values above under the repository's **Settings > Secrets and variables > Actions**. Never commit or share the API token.
+4. Publish a matching GitHub Release. The versioned R2 URL will be `https://downloads.abbahshop.startechafrica.co.ke/ABBAH-SHOP-Setup-1.0.0.exe`.
