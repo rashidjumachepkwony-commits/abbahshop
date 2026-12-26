@@ -1,0 +1,40 @@
+{
+  "appId": "startech.africa.abbah.licenseadmin",
+  "productName": "STARTECH AFRICA TECHNOLOGIES - ABBAH License Admin",
+  "directories": {
+    "output": "release-license-admin"
+  },
+  "files": [
+    "electron/license-admin-main.cjs",
+    "electron/license-admin-preload.cjs",
+    "electron/license-admin-renderer.js",
+    "electron/license-admin.css",
+    "electron/license-admin.html",
+    "electron/offline-license-issuer.cjs",
+    "electron/offline-license.cjs",
+    "electron/online-license.cjs",
+    "electron/abbah-license-public-key.pem",
+    "package.json"
+  ],
+  "extraMetadata": {
+    "name": "startech-africa-technologies-abbah-license-admin",
+    "main": "electron/license-admin-main.cjs",
+    "dependencies": {}
+  },
+  "win": {
+    "target": "nsis",
+    "artifactName": "STARTECH-AFRICA-TECHNOLOGIES-ABBAH-License-Admin-${version}.${ext}",
+    "signAndEditExecutable": false
+  },
+  "nsis": {
+    "oneClick": true,
+    "allowToChangeInstallationDirectory": false,
+    "runAfterFinish": true,
+    "perMachine": false,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "menuCategory": "ABBAH SHOP",
+    "shortcutName": "ABBAH SHOP License Admin",
+    "uninstallDisplayName": "ABBAH SHOP License Admin"
+  }
+}

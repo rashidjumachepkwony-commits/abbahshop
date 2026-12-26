@@ -1,0 +1,24 @@
+{
+  "name": "abbah-shop-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "start": "node src/index.cjs",
+    "test": "node --test",
+    "migrate": "node src/migrate.cjs",
+    "cloudflare:dev": "wrangler dev --config wrangler.jsonc",
+    "cloudflare:dry-run": "wrangler deploy --dry-run --config wrangler.jsonc",
+    "cloudflare:deploy": "wrangler deploy --config wrangler.jsonc"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "pg": "^8.16.3"
+  },
+  "devDependencies": {
+    "wrangler": "^4.170.0"
+  }
+}

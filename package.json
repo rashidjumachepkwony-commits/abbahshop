@@ -1,23 +1,39 @@
 {
   "name": "abbah-shop",
-  "version": "1.0.0",
+  "version": "1.0.13",
   "description": "ABBAH SHOP Retail Management System - Desktop POS",
   "productName": "ABBAH SHOP",
-  "author": "ABBAH SHOP",
+  "author": "STARTECH AFRICA TECHNOLOGIES",
   "private": true,
+  "engines": {
+    "node": ">=24.0.0"
+  },
   "main": "electron/main.cjs",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
+    "dev": "vite --host 127.0.0.1",
+    "desktop": "npm run build && electron .",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test",
+    "build": "npm run typecheck && vite build",
     "preview": "vite preview",
-    "dist": "npm run build && electron-builder --win nsis --publish never"
+    "dist": "npm run build && electron-builder --win nsis portable --publish never",
+    "dist:installer": "npm run build && electron-builder --win nsis --publish never",
+    "dist:portable": "npm run build && electron-builder --win portable --publish never",
+    "license:setup": "node scripts/offline-license-admin.cjs setup",
+    "license:issue": "node scripts/offline-license-admin.cjs issue",
+    "dist:license-admin": "electron-builder --win nsis --publish never --config electron-builder-license-admin.json"
   },
   "dependencies": {
+    "@tesseract.js-data/eng": "^1.0.0",
+    "jsbarcode": "^3.12.3",
+    "pdfjs-dist": "^6.5.438",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "recharts": "^3.11.3"
+    "tesseract.js": "^7.0.0",
+    "xlsx": "^0.18.5"
   },
   "devDependencies": {
+    "@types/jsbarcode": "^3.11.4",
     "@types/react": "^18.3.32",
     "@types/react-dom": "^18.3.7",
     "@vitejs/plugin-react": "^4.7.0",
@@ -29,18 +45,48 @@
   "build": {
     "appId": "abbah.sh",
     "productName": "ABBAH SHOP",
+    "artifactName": "ABBAH-SHOP-Setup-${version}.${ext}",
     "copyright": "2026 ABBAH SHOP",
     "directories": {
-      "output": "release"
+      "output": "release-1.0.13"
     },
     "files": [
       "dist/renderer/**/*",
       "electron/**/*",
+      "!electron/license-admin-*",
+      "!electron/license-admin.html",
+      "!electron/license-admin.css",
+      "!electron/offline-license-issuer.cjs",
       "package.json"
     ],
     "win": {
-      "target": "nsis",
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "build/icon.ico",
       "signAndEditExecutable": false
+    },
+    "portable": {
+      "artifactName": "ABBAH-SHOP-Portable-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "allowElevation": true,
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "deleteAppDataOnUninstall": false,
+      "displayLanguageSelector": false,
+      "unicode": true,
+      "warningsAsErrors": true,
+      "runAfterFinish": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "menuCategory": "ABBAH SHOP",
+      "shortcutName": "ABBAH SHOP",
+      "uninstallDisplayName": "ABBAH SHOP"
     }
   }
 }

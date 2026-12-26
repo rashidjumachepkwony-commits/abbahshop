@@ -1,6 +1,8 @@
 node_modules/
 dist/
 release/
+release-1.0.8/
+release-license-admin-1.0.8/
 .env
 .env.*
 !.env.example
@@ -8,3 +10,6 @@ release/
 *.sqlite
 backups/
 filelist.txt
+server/.dev.vars
+server/.wrangler/
+server/wrangler.jsonc

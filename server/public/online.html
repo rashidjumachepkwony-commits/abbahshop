@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ABBAH SHOP · Owner dashboard</title>
+    <link rel="stylesheet" href="/online.css">
+    <script type="module" src="/online.js"></script>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">ABBAH SHOP</p>
+          <h1>Owner dashboard</h1>
+          <p class="muted">Read-only cloud view of business activity synced from your shop PC.</p>
+        </div>
+        <button id="logout" class="button secondary hidden" type="button">Sign out</button>
+      </header>
+
+      <p id="message" class="message" role="status"></p>
+
+      <section id="login-panel" class="panel">
+        <h2>Owner sign-in</h2>
+        <p class="muted">Business cloud customers should enter the business code shown on the paired shop computer. Leave it blank only for a legacy shared-token account.</p>
+        <form id="login-form">
+          <label for="business-code">Business code</label>
+          <input id="business-code" name="businessCode" type="text" autocomplete="organization" maxlength="64">
+          <label for="phone">Owner phone number</label>
+          <input id="phone" name="phone" type="tel" autocomplete="username" required>
+          <label for="password">Owner dashboard password</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" minlength="14" maxlength="256" required>
+          <button class="button primary" type="submit">Sign in securely</button>
+        </form>
+        <button id="activate-owner" class="button ghost" type="button">Activate owner admin access</button>
+      </section>
+
+      <section id="activation-panel" class="panel hidden">
+        <h2>Activate owner admin access</h2>
+        <p class="muted">Use the one-time code created from System Settings on the shop computer.</p>
+        <form id="activation-form">
+          <label for="activation-phone">Owner phone number</label>
+          <input id="activation-phone" name="phone" type="tel" autocomplete="username" required>
+          <label for="activation-code">One-time activation code</label>
+          <input id="activation-code" name="activationCode" type="text" autocomplete="off" minlength="24" maxlength="128" required>
+          <label for="new-password">New dashboard password</label>
+          <input id="new-password" name="password" type="password" autocomplete="new-password" minlength="14" maxlength="256" required>
+          <label for="confirm-password">Confirm new dashboard password</label>
+          <input id="confirm-password" name="confirmPassword" type="password" autocomplete="new-password" minlength="14" maxlength="256" required>
+          <button class="button primary" type="submit">Activate admin access</button>
+        </form>
+        <p class="muted">The code works once, expires after 15 minutes, and requires the owner phone number.</p>
+        <button id="back-to-login" class="button ghost" type="button">Back to sign in</button>
+      </section>
+
+      <section id="dashboard" class="hidden">
+        <div class="dashboard-heading">
+          <div>
+            <h2>Business overview</h2>
+            <p id="last-sync" class="muted"></p>
+          </div>
+          <button id="refresh" class="button secondary" type="button">Refresh</button>
+        </div>
+
+        <div id="metrics" class="metrics"></div>
+
+        <section class="panel">
+          <div class="section-heading">
+            <div>
+              <h2>Business records</h2>
+              <p class="muted">Read-only records from the latest completed sync.</p>
+            </div>
+            <label class="table-picker">Record type
+              <select id="table-name">
+                <option value="sales">Sales</option>
+                <option value="products">Products</option>
+                <option value="customers">Customers</option>
+                <option value="stock_movements">Stock movements</option>
+                <option value="repair_jobs">Repair jobs</option>
+                <option value="service_jobs">Service jobs</option>
+                <option value="expenses">Expenses</option>
+                <option value="audit_log">Audit history</option>
+              </select>
+            </label>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead id="records-head"></thead>
+              <tbody id="records-body"></tbody>
+            </table>
+          </div>
+          <div class="pagination">
+            <button id="previous" class="button ghost" type="button">Previous</button>
+            <span id="page-label" class="muted"></span>
+            <button id="next" class="button ghost" type="button">Next</button>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>Latest activity</h2>
+          <p class="muted">Changes recorded by ABBAH SHOP on the shop computer.</p>
+          <div id="activity" class="activity-list"></div>
+        </section>
+      </section>
+      <footer>Business activity only. This dashboard does not monitor general computer use.</footer>
+    </main>
+  </body>
+</html>

@@ -17,14 +17,17 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
 
       - name: Install dependencies
         run: npm ci
 
-      - name: Build Windows installer
-        run: npm run dist
+      - name: Build merchant installer
+        run: npm run dist:installer
+
+      - name: Build license-admin installer
+        run: npm run dist:license-admin
 
       - name: Read and verify package version
         id: package
@@ -36,16 +39,22 @@ jobs:
           }
           "version=$version" >> $env:GITHUB_OUTPUT
 
-      - name: Attach installer to GitHub release
+      - name: Attach installers to GitHub release
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          $installer = "release/ABBAH SHOP Setup ${{ steps.package.outputs.version }}.exe"
-          if (-not (Test-Path $installer)) {
-            throw "Installer was not created: $installer"
+          $version = node -p "require('./package.json').version"
+          $installers = @(
+            "release-$version/ABBAH-SHOP-Setup-$version.exe",
+            "release-license-admin/STARTECH-AFRICA-TECHNOLOGIES-ABBAH-License-Admin-$version.exe"
+          )
+          foreach ($installer in $installers) {
+            if (-not (Test-Path $installer)) {
+              throw "Installer was not created: $installer"
+            }
           }
-          gh release upload $env:GITHUB_REF_NAME $installer --clobber
+          gh release upload $env:GITHUB_REF_NAME $installers --clobber
 
       - name: Upload installer to Cloudflare R2
         if: ${{ env.CLOUDFLARE_API_TOKEN != '' && env.CLOUDFLARE_ACCOUNT_ID != '' }}
@@ -57,4 +66,4 @@ jobs:
           apiToken: ${{ env.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ env.CLOUDFLARE_ACCOUNT_ID }}
           wranglerVersion: "4.136.3"
-          command: r2 object put abbah-shop-downloads/ABBAH-SHOP-Setup-${{ steps.package.outputs.version }}.exe --file "release/ABBAH SHOP Setup ${{ steps.package.outputs.version }}.exe" --content-type application/octet-stream --remote
+          command: r2 object put abbah-shop-downloads/ABBAH-SHOP-Setup-${{ steps.package.outputs.version }}.exe --file "release-${{ steps.package.outputs.version }}/ABBAH-SHOP-Setup-${{ steps.package.outputs.version }}.exe" --content-type application/octet-stream --remote

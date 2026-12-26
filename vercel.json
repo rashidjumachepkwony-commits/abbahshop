@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "framework": null,
+  "installCommand": "npm ci --prefix server",
+  "buildCommand": "node -e \"console.log('ABBAH SHOP API deployment')\"",
+  "functions": {
+    "api/[...path].js": {
+      "includeFiles": "{server/**,electron/store.cjs}"
+    }
+  }
+}

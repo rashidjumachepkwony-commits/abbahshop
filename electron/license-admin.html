@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"
+    />
+    <title>STARTECH AFRICA TECHNOLOGIES · ABBAH License Admin</title>
+    <link rel="stylesheet" href="license-admin.css" />
+    <script defer src="license-admin-renderer.js"></script>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="brand">
+        <div class="brand-mark">A</div>
+        <div>
+          <p class="eyebrow">STARTECH AFRICA TECHNOLOGIES</p>
+          <h1>ABBAH License Admin</h1>
+          <p class="muted">Issue ABBAH SHOP hybrid online/offline lifetime activations</p>
+        </div>
+      </header>
+
+      <section class="notice" id="key-status" role="status">Checking administrator signing keys…</section>
+
+      <form id="issue-form">
+        <label>
+          Client installation ID
+          <input id="installation-id" name="installationId" autocomplete="off" spellcheck="false" required placeholder="Paste the ID shown in the client's app" />
+        </label>
+        <label>
+          Merchant / business name
+          <input id="merchant-name" name="merchantName" maxlength="120" required placeholder="Enter the merchant name" />
+        </label>
+        <label class="checkbox">
+          <input id="payment-received" name="paymentReceived" type="checkbox" required />
+          <span>I confirm the customer has paid KES 10,000/= for this lifetime license</span>
+        </label>
+        <label>
+          Admin signing-key passphrase
+          <input id="passphrase" name="passphrase" type="password" autocomplete="current-password" required />
+          <small>This unlocks the encrypted signing key on this administrator computer. It is not saved or sent to the merchant.</small>
+        </label>
+        <div class="alert error" id="error" role="alert" hidden></div>
+        <div class="alert success" id="success" role="status" hidden></div>
+        <button id="issue-button" type="submit" disabled>Issue lifetime activation</button>
+      </form>
+
+      <footer>
+        <strong>Required payment: KES 10,000/=</strong>
+        <span>Confirm payment through your records. The signing key stays local; the online service receives only the signed license, activation-code hash, and business setup details.</span>
+      </footer>
+    </main>
+  </body>
+</html>
