@@ -47,7 +47,7 @@ jobs:
           $version = node -p "require('./package.json').version"
           $installers = @(
             "release-$version/ABBAH-SHOP-Setup-$version.exe",
-            "release-license-admin/STARTECH-AFRICA-TECHNOLOGIES-ABBAH-License-Admin-$version.exe"
+            "release-license-admin-$version/STARTECH-AFRICA-TECHNOLOGIES-ABBAH-License-Admin-$version.exe"
           )
           foreach ($installer in $installers) {
             if (-not (Test-Path $installer)) {

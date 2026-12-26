@@ -2,7 +2,7 @@
   "appId": "startech.africa.abbah.licenseadmin",
   "productName": "STARTECH AFRICA TECHNOLOGIES - ABBAH License Admin",
   "directories": {
-    "output": "release-license-admin"
+    "output": "release-license-admin-1.0.14"
   },
   "files": [
     "electron/license-admin-main.cjs",

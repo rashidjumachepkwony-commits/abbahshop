@@ -1,6 +1,6 @@
 {
   "name": "abbah-shop",
-  "version": "1.0.13",
+  "version": "1.0.14",
   "description": "ABBAH SHOP Retail Management System - Desktop POS",
   "productName": "ABBAH SHOP",
   "author": "STARTECH AFRICA TECHNOLOGIES",
@@ -48,7 +48,7 @@
     "artifactName": "ABBAH-SHOP-Setup-${version}.${ext}",
     "copyright": "2026 ABBAH SHOP",
     "directories": {
-      "output": "release-1.0.13"
+      "output": "release-1.0.14"
     },
     "files": [
       "dist/renderer/**/*",
