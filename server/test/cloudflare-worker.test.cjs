@@ -52,6 +52,25 @@ test('Cloudflare Worker does not report healthy before database migrations exist
   assert.match((await response.json()).error, /migrations have not been applied/)
 })
 
+test('Cloudflare Worker reports a missing tenant schema migration without attempting runtime DDL', async () => {
+  const state = createWorkerWithClient(async (sql) => {
+    assert.match(sql, /migration_state WHERE version=5/)
+    return { rows: [{ ready: false }] }
+  })
+  const worker = await state.worker
+  const response = await worker.fetch(new Request('https://abbah-shop.workers.dev/api/licenses/activate', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: '{}',
+  }), {
+    NODE_ENV: 'production',
+    HYPERDRIVE: hyperdrive,
+  })
+
+  assert.equal(response.status, 503)
+  assert.match((await response.json()).error, /migrations\/005_tenant_schema\.sql/)
+})
+
 test('Cloudflare Worker rejects sync requests before opening the database when token is invalid', async () => {
   const state = createWorkerWithClient(async () => {
     throw new Error('Database should not be reached.')

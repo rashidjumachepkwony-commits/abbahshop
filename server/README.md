@@ -25,7 +25,7 @@ Owner passwords are PBKDF2-SHA-256-derived in the dashboard browser (310,000 ite
 ### Prepare and deploy
 
 1. Create a separate Neon Free project for Abbah Shop. Do not reuse another shop's database.
-2. Apply `migrations/001_initial.sql` through `migrations/004_owner_activation.sql` in order to the new Neon database, or use `npm run migrate` from this directory with `DATABASE_URL` supplied only in a local environment.
+2. Apply `migrations/001_initial.sql` through `migrations/005_tenant_schema.sql` in order to the new Neon database using its database owner account. The Worker database role (`abbah_worker`) is intentionally not granted schema-creation privileges. Alternatively, use `npm run migrate` with the database owner's `DATABASE_URL` supplied only in a local environment.
 3. Create a Hyperdrive configuration for that Neon database, then copy `wrangler.jsonc.example` to `wrangler.jsonc` and replace its placeholder with the generated Hyperdrive configuration ID. The local config is gitignored.
 4. Sign in with `wrangler login`. Add `SYNC_API_TOKEN` and `OWNER_SESSION_SECRET` through Cloudflare's encrypted Worker secret settings. Each value must be unique and at least 32 characters.
 5. Install dependencies and verify the bundle before deployment:
@@ -41,7 +41,7 @@ Owner passwords are PBKDF2-SHA-256-derived in the dashboard browser (310,000 ite
 
 The health endpoint checks database connectivity. Verify `https://<worker-url>/health` returns `{"status":"ok"}` and `/online` loads before configuring the desktop app. Then create the one-time owner activation code from the desktop app and complete owner activation in `/online`.
 
-The server applies additive database migrations during startup. The first desktop sync uploads shop records such as customers, sales, payments, stock, purchases, repairs, and audit history. Password hashes, local licensing/recovery data, device configuration, and local receipt files are excluded. Review the disclosure in the desktop cloud-sync panel before enabling sync. Cloud hosting is not a guaranteed backup.
+The database owner applies additive SQL migrations; the Worker verifies the required schema and does not create tables at request time. The first desktop sync uploads shop records such as customers, sales, payments, stock, purchases, repairs, and audit history. Password hashes, local licensing/recovery data, device configuration, and local receipt files are excluded. Review the disclosure in the desktop cloud-sync panel before enabling sync. Cloud hosting is not a guaranteed backup.
 
 ## Run and test
 

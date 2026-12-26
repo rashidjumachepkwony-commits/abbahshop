@@ -1057,7 +1057,10 @@ export function createCloudflareWorker({ createClient = (connectionString) => ne
       })
     } catch (error) {
       console.error('Cloudflare API request failed:', error?.name || 'Error', error?.code || '')
-      if (Number.isInteger(error?.status) && error.status >= 400 && error.status < 500) {
+      if (Number.isInteger(error?.status)
+        && error.status >= 400
+        && error.status < 600
+        && (error.status < 500 || error.expose === true)) {
         return jsonResponse({ error: error.message }, error.status)
       }
       return jsonResponse({ error: 'The cloud request could not be completed.' }, 500)
